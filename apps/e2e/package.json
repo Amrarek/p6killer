@@ -1,0 +1,23 @@
+{
+  "name": "@p6killer/e2e",
+  "version": "1.0.0",
+  "description": "End-to-end tests for P6Killer",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "dev": "concurrently \"cd ../api && pnpm dev\" \"cd ../web && pnpm dev\" \"wait-on http://localhost:3001/health http://localhost:5173 && pnpm test\"",
+    "lint": "eslint tests --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.41.2",
+    "@types/node": "^20.11.17",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "wait-on": "^7.2.0"
+  }
+}

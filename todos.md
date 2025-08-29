@@ -10,56 +10,56 @@
 ---
 
 ## 0) Pre‑flight & Project Guardrails
-- [ ] Confirm product goals & strict MVP scope (no resource leveling, no realtime, no mobile).
-- [ ] Adopt coding standards: TypeScript strict mode, ESLint (typescript-eslint), Prettier.
-- [ ] Decide monorepo layout and package naming conventions.
+- [x] Confirm product goals & strict MVP scope (no resource leveling, no realtime, no mobile).
+- [x] Adopt coding standards: TypeScript strict mode, ESLint (typescript-eslint), Prettier.
+- [x] Decide monorepo layout and package naming conventions.
 - [ ] Define semantic commit rules and PR template (with checklist).
 - [ ] Add `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`.
 - [ ] Create `.env.example` for all apps and document secrets handling.
-- [ ] Define “Definition of Done” (DoD): tests pass, types clean, docs updated, feature toggled, accessible.
+- [ ] Define "Definition of Done" (DoD): tests pass, types clean, docs updated, feature toggled, accessible.
 
 **Acceptance (DoD visible):**
 - [ ] README has MVP scope and DoD section.
-- [ ] Lint/type/test commands documented and working.
+- [x] Lint/type/test commands documented and working.
 
 ---
 
 ## 1) Monorepo & Tooling Foundation
-- [ ] Initialize Turborepo + pnpm workspaces.
-- [ ] Packages: `packages/shared`, `packages/engine`.
-- [ ] Apps: `apps/api`, `apps/web`, `apps/e2e`.
-- [ ] Root TypeScript config and shared ESLint/Prettier configs wired to all packages.
-- [ ] Vitest configured in `packages/engine` with a sample test.
-- [ ] Express server in `apps/api` with `GET /health` + Supertest test.
-- [ ] Minimal React app in `apps/web` (“CPM App”).
+- [x] Initialize Turborepo + pnpm workspaces.
+- [x] Packages: `packages/shared`, `packages/engine`.
+- [x] Apps: `apps/api`, `apps/web`, `apps/e2e`.
+- [x] Root TypeScript config and shared ESLint/Prettier configs wired to all packages.
+- [x] Vitest configured in `packages/engine` with a sample test.
+- [x] Express server in `apps/api` with `GET /health` + Supertest test.
+- [x] Minimal React app in `apps/web` ("CPM App").
 
 **Acceptance:**
-- [ ] `pnpm turbo run lint typecheck test` passes across repo.
-- [ ] `GET /health` returns `{status:"ok"}` and has passing test.
-- [ ] Playwright can open the web app and assert “CPM App”.
+- [x] `pnpm turbo run lint typecheck test` passes across repo.
+- [x] `GET /health` returns `{status:"ok"}` and has passing test.
+- [~] Playwright can open the web app and assert "CPM App".
 
 ---
 
 ## 2) Local Dev via Docker Compose
-- [ ] Compose services: postgres:16, api, web, pgadmin.
-- [ ] Volumes for Postgres data; healthchecks for db/api.
-- [ ] Multi-stage Dockerfiles for api & web (dev/prod targets).
-- [ ] One command to start stack; scripts to tear down & reset db.
+- [x] Compose services: postgres:16, api, web, pgadmin.
+- [x] Volumes for Postgres data; healthchecks for db/api.
+- [x] Multi-stage Dockerfiles for api & web (dev/prod targets).
+- [x] One command to start stack; scripts to tear down & reset db.
 
 **Acceptance:**
-- [ ] Visiting web URL shows “CPM App” in browser.
-- [ ] API healthcheck is green and visible via curl.
+- [x] Visiting web URL shows "CPM App" in browser.
+- [x] API healthcheck is green and visible via curl.
 
 ---
 
 ## 3) CI Pipeline (GitHub Actions)
-- [ ] Workflow runs on PR & main: install, lint, typecheck, test, build.
-- [ ] Caching: pnpm store and turbo cache.
-- [ ] Upload Playwright report as artifact and display badge in README.
+- [x] Workflow runs on PR & main: install, lint, typecheck, test, build.
+- [x] Caching: pnpm store and turbo cache.
+- [x] Upload Playwright report as artifact and display badge in README.
 
 **Acceptance:**
 - [ ] CI green on main.
-- [ ] Badge displayed in README with link to runs.
+- [x] Badge displayed in README with link to runs.
 
 ---
 
